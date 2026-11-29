@@ -524,8 +524,7 @@ export class PathPickerModal extends Modal {
 	private revealFolder(folder: TFolder): boolean {
 		const leaf = this.app.workspace.getLeavesOfType("file-explorer")[0];
 		const view = leaf?.view as
-			| Partial<{ revealInFolder(file: TAbstractFile): void }>
-			| undefined;
+			Partial<{ revealInFolder(file: TAbstractFile): void }> | undefined;
 		if (typeof view?.revealInFolder !== "function") return false;
 		try {
 			view.revealInFolder(folder);
